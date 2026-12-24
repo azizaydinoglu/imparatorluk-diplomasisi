@@ -1,0 +1,960 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_obsidian"
+    android:padding="10dp">
+
+    <!-- ==================== 1. GIRIS EKRANI ==================== -->
+    <LinearLayout
+        android:id="@+id/panelHome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <!-- Ust Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="👑 İMPARATORLUK DİPLOMASİSİ"
+                android:textColor="@color/accent_brass"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGuideHome"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_btn_amber"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="📖 Detaylı Strateji Rehberi"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnMusicHome"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:text="🎵 Müzik: Kapalı"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnMuteHome"
+                android:layout_width="44dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_pill"
+                android:text="🔊"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <!-- Atmosferik Imparatorluk Afisi -->
+        <com.imparatorluk.oyun.HeroBannerView
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginTop="8dp" />
+
+        <!-- Profil & Oda Secenekleri -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <!-- Sol: Isim ve Soylu Hanedan -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1.2"
+                android:background="@drawable/bg_panel_dark"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1. Komutan Adın ve Soylu Hanedanın"
+                    android:textColor="@color/accent_brass"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etPlayerName"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_pill"
+                    android:hint="Örn: Aziz, Emre, Burak..."
+                    android:imeOptions="actionDone"
+                    android:inputType="textPersonName"
+                    android:maxLength="14"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="#64748B"
+                    android:textSize="18sp" />
+
+                <LinearLayout
+                    android:id="@+id/layoutHousesRow1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal" />
+
+                <LinearLayout
+                    android:id="@+id/layoutHousesRow2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:id="@+id/tvSelectedHouseName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Seçili Hanedan: 👑 Altın Hanedan"
+                    android:textColor="@color/accent_brass"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Sag: Oda Kur / Katil -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginBottom="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_panel_brass"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Yeni Savaş Konseyi Kur"
+                        android:textColor="@color/accent_brass"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="%0 Şans • Elenme Yok • 8/12/16/20 Tur"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnCreateRoom"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_btn_emerald"
+                        android:text="🏰 YENİ KONSEY KUR"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1.05"
+                    android:background="@drawable/bg_panel_dark"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mevcut Konseye Katıl"
+                        android:textColor="@color/accent_sky"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etRoomCode"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill"
+                            android:gravity="center"
+                            android:hint="4 Haneli Kod"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:singleLine="true"
+                            android:textColor="@color/accent_brass"
+                            android:textColorHint="#64748B"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnJoinRoom"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_royal"
+                            android:text="KONSEYE KATIL"
+                            android:textAllCaps="false"
+                            android:textColor="@color/text_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvHomeStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text=""
+            android:textColor="@color/accent_crimson"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ==================== 2. DETAYLI STRATEJI REHBERI ==================== -->
+    <LinearLayout
+        android:id="@+id/panelGuide"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="📖 İMPARATORLUK DİPLOMASİSİ — STRATEJİ &amp; KURALLAR REHBERİ"
+            android:textColor="@color/accent_brass"
+            android:textSize="23sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Ust Satir -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="8dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <ScrollView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_panel_brass"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1. 👑 Harita, VP Puanlama &amp; Elenmesiz Başkent"
+                            android:textColor="@color/accent_brass"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="• Her tur sonunda elinde tuttuğun bölgeler Zafer Puanı (VP) üretir:\n  - Dış Başkent: +1 VP/tur\n  - 7 İç Kale: +2 VP/tur\n  - Merkez İmparatorluk Tahtı: +3 VP/tur\n• ELENME YOK: Kendi Başkentin asla elinden gitmez! Rakip Başkentini yenerse sadece +2 VP ganimet yağmalar ve ordun 1 azalır; oyundan kopmazsın!"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+                </ScrollView>
+
+                <ScrollView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_panel_dark"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="2. 🔥 4 Gizli Emir ve Savaş Matematiği (%0 Şans)"
+                            android:textColor="@color/accent_sky"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="• SALDIR (Kırmızı Ok): Komşu bölgeye yürürsün. Güç = Ordu + (Geçerli Destek × 2).\n• SAVUN (Mavi Kalkan): Savunmana +1 Güç ekler. Eşit güçte DAİMA savunan kazanır!\n• DESTEK (Altın Ok): Komşu bir bölgedeki İSTER KENDİ İSTER MÜTTEFİKİNİN saldırısına veya savunmasına +2 Güç ekler!\n• ÜRET (Yeşil Halka): O bölgede +1 yeni ordu basar (en fazla 9)."
+                            android:textColor="@color/text_primary"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+                </ScrollView>
+            </LinearLayout>
+
+            <!-- Alt Satir -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <ScrollView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_panel_dark"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="3. ⚡ Kritik Diplomasi Kuralları (Derin Strateji)"
+                            android:textColor="@color/accent_crimson"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="• DESTEĞİ KESME: Destek veren bir bölgeye o tur düşman saldırısı gelirse, destekçi kendini korumak zorunda kalır ve verdiği +2 DESTEK İPTAL OLUR!\n• ÜRETİM BOZMA: Üretim yapan bölgeye saldırı gelirse ordu üretimi iptal olur.\n• ÇARPIŞMA (Standoff): İki oyuncu aynı bölgeye eşit en yüksek güçle saldırırsa ikisi de geri seker, kimse alamaz!"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+                </ScrollView>
+
+                <ScrollView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_panel_dark"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="4. 🏰 Tablette Nasıl Emir Verilir? (3 Adım)"
+                            android:textColor="@color/accent_emerald"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="1) Haritada sarı halkalı kendi bölgene dokun.\n2) Sağ panelden 4 emirden birini seç (Saldır veya Destek seçersen geçerli komşular parlar; hedefe dokun!).\n3) Tüm bölgelerin bitince 'EMİRLERİ KİLİTLE'ye bas. Herkes kilitleyince tüm oklar ve ihanetler aynı anda açılır!\n• İpucu: Kendi komşu bölgene Saldır emri verirsen ordu sevkiyatı yaparsın."
+                            android:textColor="@color/text_primary"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+                </ScrollView>
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCloseGuide"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_btn_emerald"
+            android:text="ANLADIM, SAVAŞ KONSEYİNE DÖN"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ==================== 3. LOBI EKRANI ==================== -->
+    <LinearLayout
+        android:id="@+id/panelLobby"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvLobbyCode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="KONSEY KODU: 0000"
+                android:textColor="@color/accent_brass"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGuideLobby"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_btn_amber"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:text="📖 Strateji Rehberi"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvLobbyCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="8dp"
+                android:text="1/7 Hanedan"
+                android:textColor="@color/accent_sky"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnLeaveLobby"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="Çık"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Tur Sayisi Secici (8 / 12 / 16 / 20 Tur) -->
+        <LinearLayout
+            android:id="@+id/panelRoundSelector"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_panel_brass"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/tvRoundSettingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Oyun Süresi (Tur Sayısı): 12 Tur"
+                android:textColor="@color/accent_brass"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnRound8"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="8 Tur"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnRound12"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_btn_emerald"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="12 Tur"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnRound16"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="16 Tur"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnRound20"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="20 Tur"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_panel_dark"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:id="@+id/layoutLobbyPlayers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnStartGame"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:background="@drawable/bg_btn_emerald"
+            android:text="👑 SAVAŞI BAŞLAT!"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvLobbyWaiting"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_pill"
+            android:gravity="center"
+            android:text="Konsey kurucusunun oyunu başlatması bekleniyor..."
+            android:textColor="@color/accent_brass"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- ==================== 4. STRATEJI HARITASI EKRANI ==================== -->
+    <LinearLayout
+        android:id="@+id/panelGame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Ust Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHeadline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:text="Tur 1/12 — Diplomasi &amp; Gizli Emirler"
+                android:textColor="@color/accent_brass"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGuideGame"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_btn_amber"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:text="📖 Rehber"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnHostForce"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:text="Turu İlerlet"
+                android:textAllCaps="false"
+                android:textColor="@color/accent_brass"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnMusicGame"
+                android:layout_width="40dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/bg_pill"
+                android:text="🎵"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnMuteGame"
+                android:layout_width="40dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/bg_pill"
+                android:text="🔊"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnLeaveGame"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_pill"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:text="Çık"
+                android:textAllCaps="false"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Ana 2 Sutun: Sol Harita + Aciklama, Sag Istihbarat + Emirler + Rapor -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <!-- SOL: Grafik Kita Haritasi + Lejant -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1.75"
+                android:orientation="vertical">
+
+                <com.imparatorluk.oyun.EmpireMapView
+                    android:id="@+id/empireMapView"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_pill"
+                    android:gravity="center"
+                    android:padding="5dp"
+                    android:text="Kırmızı Ok: Saldırı  |  Altın Ok: +2 Destek  |  Mavi Halka: +1 Savunma  |  Yeşil Halka: +1 Ordu  |  ⚡ Kesilen Destek"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- SAG: Canli Yonlendirme + Bolge Istihbarati + Emirler / Savas Raporu -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.05"
+                android:orientation="vertical">
+
+                <!-- Canli Yonlendirme Kutusu -->
+                <TextView
+                    android:id="@+id/tvCoachTip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_panel_brass"
+                    android:padding="8dp"
+                    android:text="Haritada kendi bölgene dokunarak gizli emir ver!"
+                    android:textColor="@color/accent_brass"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <!-- Secili Bolge Istihbarat Karti -->
+                <TextView
+                    android:id="@+id/tvRegionIntel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_panel_dark"
+                    android:padding="8dp"
+                    android:text="Bölge İstihbaratı: Haritada herhangi bir bölgeye dokunun."
+                    android:textColor="@color/text_primary"
+                    android:textSize="12.5sp" />
+
+                <!-- 4 Emir Butonu (Sadece kendi bolgeni sectiginde aktif!) -->
+                <LinearLayout
+                    android:id="@+id/panelOrderControls"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnOrderAttack"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_crimson"
+                            android:text="🔥 SALDIR"
+                            android:textAllCaps="false"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnOrderDefend"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_royal"
+                            android:text="🏰 SAVUN (+1)"
+                            android:textAllCaps="false"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="5dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnOrderSupport"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_amber"
+                            android:text="⭐ DESTEK (+2)"
+                            android:textAllCaps="false"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnOrderProduce"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_emerald"
+                            android:text="💰 ÜRET (+1)"
+                            android:textAllCaps="false"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- VP Siralamasi veya Savas Raporu -->
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_panel_dark"
+                    android:padding="8dp">
+
+                    <LinearLayout
+                        android:id="@+id/layoutRightFeed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </ScrollView>
+
+                <!-- Alt Ana Aksiyon Butonu: Emirleri Kilitle / Sonraki Tur -->
+                <Button
+                    android:id="@+id/btnLockOrders"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_btn_emerald"
+                    android:text="EMİRLERİ KİLİTLE"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btnNextRound"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_btn_amber"
+                    android:text="SONRAKİ TURA GEÇ"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvWaitStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_pill"
+                    android:gravity="center"
+                    android:text=""
+                    android:textColor="@color/accent_brass"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ==================== 5. PODYUM EKRANI ==================== -->
+    <LinearLayout
+        android:id="@+id/panelGameOver"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="🏆 BÜYÜK İMPARATORLUK PODYUMU 🏆"
+            android:textColor="@color/accent_brass"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_panel_dark"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:id="@+id/layoutPodiumList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPlayAgain"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1.5"
+                android:background="@drawable/bg_btn_emerald"
+                android:text="AYNI KONSEYDE YENİ SAVAŞ"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnBackHome"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_btn_royal"
+                android:text="Ana Menü"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
